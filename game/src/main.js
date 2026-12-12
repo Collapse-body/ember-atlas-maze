@@ -193,7 +193,9 @@ function update(ts) {
     const p = state.player;
     p.invuln = Math.max(0, p.invuln - dt);
     // Smooth glide toward the logical tile, then take the next step.
-    const speed = 8.5;
+    // Holding Shift hurries the cartographer — handy on a mapped way back,
+    // risky near a sentry, since your lantern still has to pass it.
+    const speed = state.hurry ? 12.5 : 8.5;
     const dx = p.x - p.px, dy = p.y - p.py;
     const dist = Math.hypot(dx, dy);
     if (dist > 0.001) {
@@ -749,6 +751,19 @@ window.addEventListener('keydown', (event) => {
 window.addEventListener('keyup', (event) => {
   const dir = KEY_DIRS[event.code];
   if (dir) state.held = state.held.filter((d) => !(d.x === dir.x && d.y === dir.y));
+  if (event.code === 'ShiftLeft' || event.code === 'ShiftRight') state.hurry = false;
+});
+window.addEventListener('keydown', (event) => {
+  if (event.code === 'ShiftLeft' || event.code === 'ShiftRight') state.hurry = true;
+});
+// A hidden tab should not let the sentries hunt an absent cartographer:
+// pause the run, and clear held keys so nobody walks into a wall on return.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state.mode === 'play') {
+    state.mode = 'pause';
+    state.held = [];
+    state.hurry = false;
+  }
 });
 
 function canvasPoint(event) {
