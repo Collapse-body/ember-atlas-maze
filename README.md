@@ -22,7 +22,7 @@ No build step and no network: serve `game/` with any static server, or
 node serve.ts        # then open http://localhost:8080
 ```
 
-- Arrow keys / WASD — walk (hold to keep walking)
+- Arrow keys / WASD — walk (hold to keep walking); hold Shift to hurry
 - Click any tile — pathfind there, with a dotted route preview
 - P pause · R restart the maze · M mute · Enter begin / continue
 - `?seed=<n>` replays the same garden; sentries cost a lantern flame and
